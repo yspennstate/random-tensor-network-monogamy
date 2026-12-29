@@ -1,0 +1,548 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,lmodern,array,booktabs,graphicx}
+\usepackage{longtable}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Monogamy of mutual information in random tensor networks at every bond dimension},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\F}{\mathbb F}
+\emergencystretch=3em
+\raggedbottom
+
+\makeatletter\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}\makeatother
+\title[Monogamy in random tensor networks]{Monogamy of mutual information in random tensor networks at every bond dimension}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{Primary 81P42, 82B20; Secondary 81P45, 94A17, 60B20}
+\keywords{Random tensor networks, holographic entropy cone, monogamy of mutual information, Ising model, correlation inequalities}
+
+\begin{document}
+\pagestyle{plain}
+
+\begin{abstract}
+When the bond dimensions of a random tensor network are large, its entropies are minimal cuts and obey every holographic entropy inequality. We ask what survives at small dimension. For the entropy of order two computed from the average purity, subadditivity and monogamy of mutual information hold for every network, all bond dimensions and link states, and all regions, also with noise on maximally entangled legs and unital noise on maximally entangled bonds. In the Ising representation monogamy is an inequality between eight partition functions of a ferromagnet, which we prove by rotating four copies of the system. In the random cluster model, whose weight two is the Ising case, it fails for every weight above two, while on graphs with at most two bulk vertices it holds for every weight up to two, as an exact computer expansion shows. It is also a statement about the average: single samples often violate it, and one tensor that is not random can destroy it.
+\end{abstract}
+\date{26 December 2026}
+\maketitle
+
+\section{Introduction}\label{ntsec:1}
+The entropy of a boundary region in holography is given by a minimal surface~\cite{RT06}, and entropies of this kind obey inequalities that general quantum states do not. The first of them is the monogamy of mutual information~\cite{HHM13}, and for three regions and their complement it and subadditivity are all there is~\cite{BNOSSW15}. Random tensor networks reproduce the picture: as the bond dimensions grow, the entropy of a region of boundary legs approaches the minimal cut of the network~\cite{HNQTWY16}, so that all holographic inequalities hold asymptotically.
+
+At small bond dimension the cut formula is wrong, sometimes badly, and it is not clear which inequalities are tied to the geometry of large dimensions and which are properties of random networks as such. We answer this for the two basic inequalities and the second R\'enyi entropy of the average purity. They hold at every bond dimension (Theorem~\ref{thm:main}). Nothing is assumed about the graph, the link states or the regions.
+
+The average purity of a random tensor network is the partition function of a ferromagnetic Ising model with one spin per tensor, the region being encoded in the boundary condition~\cite{HNQTWY16}. Subadditivity is then the Fortuin--Kasteleyn--Ginibre inequality~\cite{FKG71}. Monogamy becomes an inequality between partition functions with eight boundary conditions (Theorem~\ref{thm:ising}). We prove it by taking four copies of the system and rotating them, a device with a long history in correlation inequalities: it goes back to Percus, Lebowitz and Sylvester~\cite{Per75,Leb74,Syl75}, and Ellis and Monroe used a rotation of four copies to prove the Griffiths--Hurst--Sherman inequality~\cite{EM75}. What is particular to the present use is that the four copies see different boundary conditions. After the rotation each spin takes values in a set of sixteen points of $\mathbb R^4$ all of whose moments are non-negative. We have not found the inequality in the literature. A recent inequality for Ising models in external fields~\cite{DSS21} compares correlations in two fields and is related in spirit.
+
+The Ising model is the case $q=2$ of the random cluster model, and one may ask whether monogamy belongs to ferromagnetic domain walls in general. It does not: on a graph with two bulk vertices it fails for every $q>2$ (Proposition~\ref{prop:q}). On graphs with at most two bulk vertices it holds for every $q\le2$ (Theorem~\ref{thm:two}, proved by an exact computer expansion), so there the Ising model sits exactly at the threshold, and we conjecture that $q\le2$ suffices on every graph.
+
+Section~\ref{sec:limits} shows what the theorem does not say. The quantity $S$ is built from the average of the purity; the entropy of one sample can violate monogamy, and does so frequently at bond dimension two. Every tensor has to be random: one fixed tensor in the network is enough to break the inequality. For five regions we have neither a proof nor a counterexample.
+
+The idea of the proof can be said in a few words. Monogamy compares a product of four partition functions with another such product. Each product is one system made of four copies, and after the right rotation of the copies the two systems differ only in the sign of the field coming from one region. A ferromagnet whose single spins have non-negative moments likes a field of the natural sign better than the reversed one, and that is the inequality.
+
+Section~\ref{sec:setting} defines the networks and states the theorem, Section~\ref{sec:ising} recalls the Ising representation, Section~\ref{sec:proof} contains the proof, Section~\ref{sec:noise} treats noisy networks, Section~\ref{sec:limits} the limits of the statement, Section~\ref{sec:q} other cluster weights, Section~\ref{sec:exp} what an experiment would measure, and Section~\ref{sec:open} the open problems.
+
+\section{Networks and the theorem}\label{sec:setting}
+\phantomsection\label{nt:graph}A network is a finite graph whose vertices are divided into a set $\mathcal V$ of tensors and a set $\partial$ of legs, each leg being the end of one edge. \phantomsection\label{nt:link}Every edge $e$ carries a link state $\varphi_e=\sum_k\sqrt{\lambda_{e,k}}\,|k\rangle|k\rangle$ with $\sum_k\lambda_{e,k}=1$, one factor at each end; we write $p_e=\sum_k\lambda_{e,k}^2$ for its purity. The maximally entangled state of bond dimension $D$ has $p_e=1/D$. \phantomsection\label{nt:T}Every $x\in\mathcal V$ carries a random vector $T_x$ in the product of the factors at $x$. The vectors are independent, and
+\begin{equation}\label{eq:design}
+\E\,(T_xT_x^\dagger)^{\otimes2}=c_x\,(1+\F_x),
+\end{equation}
+where $\F_x$ exchanges the two copies and $c_x>0$. Complex Gaussian vectors, uniform unit vectors and complex projective $2$-designs have this property; random stabilizer states of qubits are an example of the last kind~\cite{Web16,Zhu17}. \phantomsection\label{nt:Psi}The state on the legs is $\Psi=\bigl(\bigotimes_{x}\langle T_x|\bigr)\bigl(\bigotimes_e\varphi_e\bigr)$. It is not normalised. Put $\rho=\Psi\Psi^\dagger$, let $\rho_X$ be its partial trace to a set $X\subset\partial$ of legs, and define
+\begin{equation}\label{eq:S}
+S(X)=-\ln\frac{\E\,\Tr\rho_X^2}{\E\,(\Tr\rho)^2}.
+\end{equation}
+\phantomsection\label{nt:S}Thus $S(X)$ vanishes for $X=\emptyset$. The open bulk legs of a holographic code are legs in this sense, so that the regions may contain bulk and boundary legs together.
+
+Figure~\ref{fig:setting} shows the ingredients.
+
+\begin{figure}[htbp]
+\includegraphics[width=0.55\textwidth]{fig/setting.pdf}
+\caption{A network: a random vector $T_x$ at every vertex, a link state on every edge, and legs, some of which form the region $X$.}\label{fig:setting}
+\end{figure}
+
+\begin{thm}\label{thm:main}
+For all networks and all pairwise disjoint $X,Y,W\subset\partial$ one has $S(X)=S(\partial\setminus X)$,
+\begin{equation}\label{eq:sa}
+S(X\cup Y)\le S(X)+S(Y),
+\end{equation}
+and
+\begin{equation}\label{eq:mmi}
+S(X)+S(Y)+S(W)+S(X\cup Y\cup W)\le S(X\cup Y)+S(Y\cup W)+S(X\cup W).
+\end{equation}
+\end{thm}
+
+\phantomsection\label{nt:I}In the usual notation $I(X:Y)=S(X)+S(Y)-S(X\cup Y)$ and $I_3(X:Y:W)=I(X:Y)+I(X:W)-I(X:Y\cup W)$, the two inequalities read $I\ge0$ and $I_3\le0$.
+
+\begin{cor}\label{cor:graph}
+\phantomsection\label{nt:R}Let $R_1,\dots,R_4$ be a partition of the legs. The values of $S$ on the unions of these regions are the minimal cuts of the graph with terminals $R_1,\dots,R_4$ in which $R_i$ and $R_j$ are joined with weight $w_{ij}=\tfrac12I(R_i:R_j)$, and one further vertex is joined to each terminal with weight $\nu=-\tfrac12I_3(R_1:R_2:R_3)$.
+\end{cor}
+\begin{proof}
+Both weights are non-negative by Theorem~\ref{thm:main}. The minimal cut separating a union of terminals from the others consists of the direct edges between the two sides and of the cheaper set of spokes, so it is $\sum w_{kl}+\nu\min(n,4-n)$, the sum running over the pairs with one end on each side and $n$ being the number of regions in the union. Since $S(X)=S(\partial\setminus X)$, the entropies are determined by the seven numbers $I(R_i:R_j)$ and $I_3$. The graph gives $I(R_i:R_j)=2w_{ij}$ and $I_3=\nu(3-6+1)=-2\nu$.
+\end{proof}
+
+For large bond dimensions the weights are close to the values obtained from the minimal cuts of the network. At finite dimension they are not, but a graph still exists.
+
+Figures~\ref{fig:entropy} and~\ref{fig:mutual} show how entropies and mutual informations of small networks move from zero to their minimal cut values, and Figures~\ref{fig:graph} and~\ref{fig:weights} the weights of the graph of Corollary~\ref{cor:graph}.
+
+\begin{figure}[htbp]
+\includegraphics[width=0.75\textwidth]{fig/entropy.pdf}
+\caption{Entropies of the ring of four (Figure~\ref{fig:networks}) divided by $\ln D$. The dotted lines are the minimal cuts, $1$ and $2$.}\label{fig:entropy}
+\end{figure}
+
+\begin{figure}[htbp]
+\includegraphics[width=0.75\textwidth]{fig/mutual.pdf}
+\caption{Mutual informations of single legs in the three networks of Figure~\ref{fig:networks}. Only the two legs of one tensor in the network of two tensors keep a mutual information of order $\ln D$.}\label{fig:mutual}
+\end{figure}
+
+\begin{figure}[htbp]
+\includegraphics[width=0.95\textwidth]{fig/graph.pdf}
+\caption{The graph of Corollary~\ref{cor:graph} for the network of two tensors. The four dashed edges go to the extra vertex and carry $\nu$. As $D$ grows $w_{AB}=w_{CD}$ tend to $1/2$, the other weights to $0$ and $\nu$ to $1/2$, slowly.}\label{fig:graph}
+\end{figure}
+
+\begin{figure}[htbp]
+\includegraphics[width=0.75\textwidth]{fig/weights.pdf}
+\caption{The weights for the ring of four. At small $D$ the graph is made of edges, at large $D$ of the part that joins all four regions.}\label{fig:weights}
+\end{figure}
+
+\begin{figure}
+\includegraphics[width=0.95\textwidth]{fig/networks.pdf}
+\caption{Three small networks with four legs, used in Figure~\ref{fig:bond}. Each region is one leg.}\label{fig:networks}
+\end{figure}
+
+\begin{figure}
+\includegraphics[width=0.8\textwidth]{fig/bond.pdf}
+\caption{$-I_3$ for the three networks of Figure~\ref{fig:networks} with all bonds and legs of dimension $D$, computed exactly from the Ising sum and divided by $\ln D$. It is non-negative at every $D$, small at $D=2$, and approaches the value given by the minimal cuts, $2$, $1$ and $2$.}\label{fig:bond}
+\end{figure}
+
+\section{The Ising representation}\label{sec:ising}
+The following is the representation of~\cite{HNQTWY16}, written for general link states.
+\begin{lem}\label{lem:rep}
+Give every vertex an operator $g_x$, equal to the identity or to the exchange of two copies, and give every leg in $X$ the exchange and every other leg the identity. Then
+\[
+\E\,\Tr\rho_X^2=\Bigl(\prod_{x\in\mathcal V}c_x\Bigr)\sum_{g}\prod_{e}p_e^{[g\ \mathrm{differs\ at\ the\ ends\ of}\ e]} .
+\]
+\end{lem}
+\begin{proof}
+We\phantomsection\label{nt:g} have $\Tr\rho_X^2=\Tr\bigl((\rho\otimes\rho)\F_X\bigr)$, where $\F_X$ exchanges the two copies of the legs in $X$. The vectors $T_x$ enter only through $(T_xT_x^\dagger)^{\otimes2}$. Averaging with~\eqref{eq:design} and expanding the product over the vertices gives a sum over $g$, each term being $\prod_xc_x$ times a product over the edges of the expectation of $g\otimes g'$ in $\varphi_e\otimes\varphi_e$, where $g$ and $g'$ are the operators at the two ends. This expectation is $1$ if $g=g'$, because $\varphi_e\otimes\varphi_e$ is normalised and symmetric under the exchange of the copies on both ends. If $g\ne g'$ the copies are exchanged on one end only, and the value is $\sum_k\lambda_{e,k}^2=p_e$.
+\end{proof}
+
+Write\phantomsection\label{nt:J} $\sigma_x=1$ or $-1$ according as $g_x$ is the identity or the exchange, and $s_b$ for the same sign at the leg $b$. Then $p_e^{[\sigma\ne\sigma']}=\sqrt{p_e}\,e^{J_e\sigma\sigma'}$ with $J_e=-\tfrac12\ln p_e\ge0$. Hence $\E\Tr\rho_X^2$ is a constant times the partition function of the Ising model with couplings $J_e$ and with boundary spins equal to $-1$ on $X$ and to $+1$ elsewhere, and $S(X)$ is minus the logarithm of the ratio of this partition function to the one with all boundary spins $+1$. The identity $S(X)=S(\partial\setminus X)$ is the symmetry under the reversal of all spins. An edge joining two legs contributes to $S$ a term that satisfies~\eqref{eq:sa} and contributes nothing to $I_3$, so that we may assume that there is none.
+
+Figure~\ref{fig:spins} shows the translation, Figure~\ref{fig:link} the coupling as a function of the link state, and Figure~\ref{fig:wall} the spins of a larger network: the domain wall between the two signs sharpens to a minimal cut as $D$ grows.
+
+\begin{figure}[htbp]
+\includegraphics[width=0.9\textwidth]{fig/spins.pdf}
+\caption{Left, a network of two tensors. Right, its Ising model: one spin per tensor, and a boundary sign per leg, negative on the region.}\label{fig:spins}
+\end{figure}
+
+\begin{figure}[htbp]
+\includegraphics[width=0.75\textwidth]{fig/link.pdf}
+\caption{The coupling $J=-\frac12\ln p_e$ of a link state. It is largest, $\frac12\ln D$, at the maximally entangled state (dots).}\label{fig:link}
+\end{figure}
+
+\begin{figure}[htbp]
+\includegraphics[width=0.95\textwidth]{fig/wall.pdf}
+\caption{Exact mean spins on a square grid of $8\times8$ tensors, with boundary spins $-1$ on the lower and lower left part of the edge and $+1$ elsewhere.}\label{fig:wall}
+\end{figure}
+
+\FloatBarrier
+\section{Proof of the theorem}\label{sec:proof}
+\phantomsection\label{nt:Z}Let the boundary be divided into groups, the spins of the group $r$ being equal to $s_r$. With $h_{ir}\ge0$ the total coupling of the bulk spin $i$ to the group $r$,
+\[
+Z(s)=\sum_{\sigma}\exp\Bigl(\sum_{i<j}J_{ij}\sigma_i\sigma_j+\sum_i\sum_rh_{ir}s_r\sigma_i\Bigr).
+\]
+\subsection{Subadditivity} Take the groups $X$, $Y$ and the remaining legs, and let $s_X$, $s_Y$ vary in $[-1,1]$. The derivative $\partial^2\ln Z/\partial s_X\partial s_Y$ is the covariance of $\sum_ih_{iX}\sigma_i$ and $\sum_ih_{iY}\sigma_i$ in an Ising model with an external field. Both are increasing functions, so the covariance is non-negative~\cite{FKG71}. Integrating over $[-1,1]^2$ gives $Z(1,1)Z(-1,-1)\ge Z(1,-1)Z(-1,1)$, which is~\eqref{eq:sa}.
+
+\subsection{Monogamy} Now let there be four groups, and let $Z_A$ denote $Z(s)$ with $s_r=-1$ for $r\in A$ and $s_r=1$ otherwise.
+\begin{thm}\label{thm:ising}
+For all couplings $J_{ij}\ge0$ and $h_{ir}\ge0$,
+\[
+Z_\emptyset\,Z_{12}\,Z_{13}\,Z_{14}\le Z_1\,Z_2\,Z_3\,Z_4 .
+\]
+\end{thm}
+With the groups $X$, $Y$, $W$ and the remaining legs, and since $Z_{123}=Z_4$ and $Z_{23}=Z_{14}$, this is~\eqref{eq:mmi}. It remains to prove Theorem~\ref{thm:ising}.
+
+\phantomsection\label{nt:E}Let $E$ be the $4\times4$ matrix with entries $-1$ on the diagonal and $1$ elsewhere. It is symmetric and $E^2=4$, so $E/2$ is orthogonal. Take four copies $\sigma^1,\dots,\sigma^4$ of the spins, collect the four values at the site $i$ into $\sigma_i\in\{\pm1\}^4$, and put $u_i=\tfrac12E\sigma_i$. As $\sigma_i$ runs through $\{\pm1\}^4$, the point $u_i$ runs through the set $U$ of Table~\ref{tab:U}.
+\begin{table}[h]
+\begin{tabular}{llc}
+\toprule
+points of $U$ & & number\\
+\midrule
+$\pm(1,1,1,1)$ & & $2$\\
+two coordinates $1$ and two $-1$ & & $6$\\
+$\pm2$ in one coordinate, $0$ in the others & & $8$\\
+\bottomrule
+\end{tabular}
+\caption{The sixteen points of $U$.}\label{tab:U}
+\end{table}
+
+\begin{lem}\label{lem:moments}
+\phantomsection\label{nt:mu}For all integers $m_1,\dots,m_4\ge0$ the moment $\mu(m)=\sum_{u\in U}u_1^{m_1}u_2^{m_2}u_3^{m_3}u_4^{m_4}$ is non-negative.
+\end{lem}
+\begin{proof}
+Since $U=-U$, the moment vanishes if $m_1+\dots+m_4$ is odd. Otherwise the number of odd exponents is $0$, $2$ or $4$. If it is $0$, no term is negative. If it is $4$, the points $\pm2$ in one coordinate contribute nothing, and the other eight points each contribute $1$. If it is $2$, say $m_1$ and $m_2$ are odd, the points with a single non-zero coordinate again contribute nothing, the two points $\pm(1,1,1,1)$ contribute $1$ each, and among the six others the product $u_1u_2$ equals $1$ twice and $-1$ four times. The total is $2+2-4=0$.
+\end{proof}
+
+The boundary signs of the two products are compared in Figure~\ref{fig:signs}, and Figures~\ref{fig:points} and~\ref{fig:moments} show the set $U$ and some of its moments.
+
+\begin{figure}[htbp]
+\includegraphics[width=0.8\textwidth]{fig/signs.pdf}
+\caption{The boundary signs seen by the four copies in the two sides of Theorem~\ref{thm:ising}. The two matrices differ in the first column only.}\label{fig:signs}
+\end{figure}
+
+\begin{figure}[htbp]
+\includegraphics[width=0.95\textwidth]{fig/points.pdf}
+\caption{The sixteen points of $U$, one per column.}\label{fig:points}
+\end{figure}
+
+\begin{figure}[htbp]
+\includegraphics[width=0.95\textwidth]{fig/moments.pdf}
+\caption{Moments $\mu(m_1,m_2,m_3,m_4)$. None is negative, and all vanish when exactly one of $m_3$, $m_4$ is odd.}\label{fig:moments}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ising}]
+The product $Z_1Z_2Z_3Z_4$ is a sum over four copies in which the copy $k$ sees the boundary signs in the $k$th row of $E$. Its exponent is
+\[
+\sum_{k=1}^4\Bigl(\sum_{i<j}J_{ij}\sigma^k_i\sigma^k_j+\sum_{i,r}h_{ir}E_{kr}\sigma^k_i\Bigr)=\sum_{i<j}J_{ij}\,u_i\cdot u_j+2\sum_{i,r}h_{ir}u_{ir},
+\]
+because $E/2$ is orthogonal. In $Z_\emptyset Z_{12}Z_{13}Z_{14}$ the four boundary conditions are $(1,1,1,1)$, $(-1,-1,1,1)$, $(-1,1,-1,1)$ and $(-1,1,1,-1)$. These are the rows of $E$ with the first column reversed. Hence this product is given by the same sum with $h_{i1}$ replaced by $-h_{i1}$, and
+\begin{multline*}
+Z_1Z_2Z_3Z_4-Z_\emptyset Z_{12}Z_{13}Z_{14}\\
+=2\sum_{u}\exp\Bigl(\sum_{i<j}J_{ij}u_i\cdot u_j+2\sum_i\sum_{r\ge2}h_{ir}u_{ir}\Bigr)\sinh\Bigl(2\sum_ih_{i1}u_{i1}\Bigr),
+\end{multline*}
+the sum over $u$ running over one point of $U$ for every site. Expand the exponential and the hyperbolic sine in powers of the coordinates. All coefficients are non-negative, and the sum over $u$ of a monomial is a product over the sites of moments $\mu(m)$. By Lemma~\ref{lem:moments} every term is non-negative.
+\end{proof}
+
+Figure~\ref{fig:gap} shows the difference of the two sides of Theorem~\ref{thm:ising} for random couplings. The inequality is not the integral of a pointwise one: $I_3$ is a fourth difference of $\ln Z$ in the four boundary signs, and the fourth derivative of $\ln Z$ in the boundary fields has no sign, as one spin already shows (Figure~\ref{fig:derivative}).
+
+\begin{figure}[htbp]
+\includegraphics[width=0.75\textwidth]{fig/gap.pdf}
+\caption{$\ln(Z_1Z_2Z_3Z_4)-\ln(Z_\emptyset Z_{12}Z_{13}Z_{14})$ for $25$ random networks of four spins, all couplings multiplied by a common factor.}\label{fig:gap}
+\end{figure}
+
+\begin{figure}[htbp]
+\includegraphics[width=0.95\textwidth]{fig/derivative.pdf}
+\caption{Left, the fourth derivative of $\ln\cosh h$ changes sign. Right, the fourth difference $\frac1{16}\sum_{s\in\{\pm1\}^4}s_1s_2s_3s_4\ln\cosh(s\cdot h)$ is nowhere positive.}\label{fig:derivative}
+\end{figure}
+
+\FloatBarrier
+\section{Noisy networks}\label{sec:noise}
+\phantomsection\label{nt:noise}Let every internal bond on which noise acts start in the maximally entangled state of dimension $D_e$ and pass, at one end, through a unital channel $\mathcal M_e$, one that preserves the maximally mixed state; depolarizing, dephasing and Pauli noise are of this kind. Let every leg $b$ on which noise acts also start maximally entangled with its vertex and be followed by an arbitrary channel $\mathcal N_b$. The state $\rho$ on the outputs of the legs is now mixed.
+\begin{thm}\label{thm:noise}
+For such networks the quantity~\eqref{eq:S} satisfies~\eqref{eq:sa} and~\eqref{eq:mmi}.
+\end{thm}
+A region has to take the output of a channel whole; Section~\ref{sec:fixed} shows what can happen when it is divided.
+
+The assumption that a noisy leg starts maximally entangled cannot be dropped. Take one tensor, uniform in $\mathbb C^2\otimes\mathbb C^2$, with two legs $a$ and $b$. Let leg $a$ be maximally entangled and noiseless, and let leg $b$ have link weights $4/5$ and $1/5$ and be followed by the channel which measures in the Schmidt basis and prepares $\operatorname{diag}(7/8,1/8)$ after the first outcome and $|0\rangle\langle0|$ after the second. Up to one common factor the averages of $\Tr\rho_X^2$ are $67/50$, $59/50$, $109/100$ and $19/20$ for $X$ empty, $a$, $b$ and $ab$, so that $S(a)+S(b)-S(ab)=\ln(6365/6431)<0$. The same noisy leg breaks monogamy: add a third leg $c$, maximally entangled and noiseless, with the tensor uniform in $(\mathbb C^2)^{\otimes3}$, and then $I_3(a:b:c)=\ln(1397604/1394491)>0$.
+\begin{lem}\label{lem:two}
+Let $\tau$ be a state on $\mathbb C^D\otimes\mathcal H$ and $\tau_2$ its reduced state on $\mathcal H$. Then $\Tr\tau_2^2\le D\Tr\tau^2$ and $\Tr\tau^2\le D\Tr\tau_2^2$.
+\end{lem}
+\begin{proof}
+Write $\tau_{ii}$ for the diagonal blocks, so that $\tau_2=\sum_{i=1}^D\tau_{ii}$. By the Cauchy--Schwarz inequality $\Tr\tau_2^2\le D\sum_i\Tr\tau_{ii}^2\le D\Tr\tau^2$. For the second, averaging $\tau$ over the unitary conjugations of the first factor by the $D^2$ Weyl operators, one of which is the identity, gives $D^2\,(1/D)\otimes\tau_2$, and all terms are positive, so $\tau\le D\,(1\otimes\tau_2)$. Multiply by $\tau$ and take the trace.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:noise}]
+Let \phantomsection\label{nt:tau}$\tau$ be the state of a noisy bond or leg, with the channel on the second factor. Lemma~\ref{lem:rep} holds with $p_e^{[\dots]}$ replaced by $\omega(g,g')=\Tr\bigl((\tau\otimes\tau)(g\otimes g')\bigr)$, by the same proof. Let $P=\Tr\tau^2$ and let $P_2$ be the purity of the second marginal; the first marginal is maximally mixed. Then $\omega(1,1)=1$, $\omega(\F,\F)=P$, $\omega(\F,1)=1/D$ and $\omega(1,\F)=P_2$. In terms of the two signs, $\omega=\exp(c+J\sigma\sigma'+h\sigma+h'\sigma')$ with a constant $c$ and
+\[
+J=\tfrac14\ln\frac{DP}{P_2},\qquad h=\tfrac14\ln\frac{DP_2}{P},\qquad h'=\tfrac14\ln\frac{1}{DPP_2}.
+\]
+By Lemma~\ref{lem:two}, $J\ge0$ and $h\ge0$. On a leg the second sign is fixed by the region, so that $h'\sigma'$ adds to $S(X)$ a sum over the legs in $X$, which cancels in~\eqref{eq:sa} and~\eqref{eq:mmi}. On an internal bond the channel is unital, $P_2=1/D$, and $h'=h\ge0$. So the average purity is again the partition function of a ferromagnet, now with non-negative fields on some spins. A field $h_i\sigma_i$ is a coupling to a boundary spin equal to $1$, and may be counted in $h_{i4}$ in Theorem~\ref{thm:ising}; the reversal of all spins then reverses it with the others, as the identities $Z_{123}=Z_4$ and $Z_{23}=Z_{14}$ require. The argument for subadditivity holds in any field.
+\end{proof}
+Without noise $P=1$ and $P_2=1/D$, so that $J=\tfrac12\ln D$ and $h=h'=0$. Noise weakens the coupling and switches on a field.
+
+Figure~\ref{fig:fields} shows the couplings and fields for three kinds of noise, and Figures~\ref{fig:noisyi3} and~\ref{fig:noisymutual} what is left of $I_3$ and of a mutual information.
+
+\begin{figure}[htbp]
+\includegraphics[width=0.95\textwidth]{fig/fields.pdf}
+\caption{The coupling and the two fields of a noisy edge starting from a maximally entangled pair of qubits. For the two unital channels $h=h'$.}\label{fig:fields}
+\end{figure}
+
+\begin{figure}[htbp]
+\includegraphics[width=0.95\textwidth]{fig/noisyi3.pdf}
+\caption{$I_3$ with noise on every leg, for the three networks of Figure~\ref{fig:networks} at $D=2$. It never becomes positive.}\label{fig:noisyi3}
+\end{figure}
+
+\begin{figure}[htbp]
+\includegraphics[width=0.95\textwidth]{fig/noisymutual.pdf}
+\caption{The mutual information of two legs under the same noise.}\label{fig:noisymutual}
+\end{figure}
+
+\FloatBarrier
+\section{What the theorem does not say}\label{sec:limits}
+\subsection{Single samples} The entropy in~\eqref{eq:S} is computed from averages. Figure~\ref{fig:samples} shows the order two $I_3$ of single samples of the network of two Gaussian tensors. At bond dimension two more than a third of the samples have $I_3>0$, although the value computed from the averages is negative. At bond dimension four none of the $2500$ samples does. For large dimensions the entropies of a sample concentrate near the averaged ones~\cite{HNQTWY16}.
+\begin{figure}
+\includegraphics[width=0.95\textwidth]{fig/samples.pdf}
+\caption{The order two $I_3$ of $2500$ samples of the network of two tensors, divided by $\ln D$. The blue line is the value computed from the average purities.}\label{fig:samples}
+\end{figure}
+
+Figures~\ref{fig:fraction} and~\ref{fig:spread} show how fast the violations disappear.
+
+\begin{figure}[htbp]
+\includegraphics[width=0.75\textwidth]{fig/fraction.pdf}
+\caption{The fraction of samples with $I_3>0$, from $600$ samples at each $D$.}\label{fig:fraction}
+\end{figure}
+
+\begin{figure}[htbp]
+\includegraphics[width=0.95\textwidth]{fig/spread.pdf}
+\caption{$I_3$ of single samples, median and $5\%$ to $95\%$ range of $500$, against the value computed from the average purity.}\label{fig:spread}
+\end{figure}
+
+\subsection{Every tensor must be random}\label{sec:fixed} \phantomsection\label{nt:P}Take a single random unit vector $\psi\in\mathbb C^4$ and feed it into a fixed tensor, the isometry onto the code space of the four qubit error detecting code, whose projector is $P=(1+Z^{\otimes4})(1+X^{\otimes4})/4$ in terms of Pauli matrices. Then $\E(\psi\psi^\dagger)^{\otimes2}=(1+\F)/20$ gives, for a set $A$ of the four output qubits with complement $A^c$,
+\[
+\E\,\Tr\rho_A^2=\frac{\Tr(\Tr_{A^c}P)^2+\Tr(\Tr_AP)^2}{20},
+\]
+which is $1/2$ for one or three qubits and $2/5$ for two. Taking three of the qubits as $X$, $Y$, $W$ we find
+\[
+I_3=4\ln2-3\ln\tfrac52=\ln\tfrac{128}{125}>0 .
+\]
+The fixed tensor is very regular: with its two input qubits counted as one party, the entropies of order two of the state on that party and the four output qubits are the minimal cuts of a star. It is still not random, and monogamy fails.
+
+The choice of the fixed tensor matters. In a sample of $3000$ isometries drawn at random and then held fixed, $I_3$ was negative every time (Figure~\ref{fig:isometries}).
+
+\begin{figure}[htbp]
+\includegraphics[width=0.75\textwidth]{fig/isometries.pdf}
+\caption{$I_3$ for a random vertex followed by a fixed isometry $\mathbb C^4\to(\mathbb C^2)^{\otimes4}$: $3000$ random isometries and, in blue, the code isometry.}\label{fig:isometries}
+\end{figure}
+
+\subsection{Five regions} For five regions $R_0,\dots,R_4$ and their complement, holography also requires
+\begin{equation}\label{eq:five}
+\sum_{i=0}^4S(R_iR_{i+1}R_{i+2})\ge\sum_{i=0}^4S(R_iR_{i+1})+S(R_0R_1R_2R_3R_4),
+\end{equation}
+with indices modulo five~\cite{BNOSSW15}. We know no proof of~\eqref{eq:five} for the entropy~\eqref{eq:S}. Searches over several thousand small networks, with random couplings, with couplings in integer ratios, and with a local search on the couplings, found no violation; Figure~\ref{fig:five} shows the distribution over random couplings. This is not evidence that a proof by the present method exists.
+\begin{figure}
+\includegraphics[width=0.8\textwidth]{fig/five.pdf}
+\caption{The difference of the two sides of~\eqref{eq:five} for $1500$ random networks with up to five tensors, divided by the scale of the couplings and cut off at $8$. No value is negative beyond rounding.}\label{fig:five}
+\end{figure}
+
+\section{Other cluster weights}\label{sec:q}
+\phantomsection\label{nt:q}Take a finite graph with some vertices marked as boundary points, a weight $v_e>0$ on every edge and a number $q>0$. For a set $F$ of boundary points let
+\[
+Z_q(F)=\sum_{\eta}q^{k(\eta)}\prod_{e\in\eta}v_e,
+\]
+the sum running over the sets of edges $\eta$ in which no connected component meets both $F$ and the other boundary points, and $k(\eta)$ being the number of components that meet no boundary point. Put $S_q(F)=-\ln\bigl(Z_q(F)/Z_q(\emptyset)\bigr)$. This is minus the logarithm of the probability, in the random cluster measure with boundary clusters of weight one, that no open path joins $F$ to the rest of the boundary. For an integer $q\ge2$ the sum $Z_q(F)$ is the partition function of the $q$-state Potts model with the boundary points of $F$ in one colour and the others in a second one. For $q=2$ and $v_e=e^{2J_e}-1$ it gives the entropy~\eqref{eq:S}.
+\begin{figure}[htbp]
+\includegraphics[width=0.45\textwidth]{fig/twovertex.pdf}
+\caption{The graph of Proposition~\ref{prop:q}.}\label{fig:twovertex}
+\end{figure}
+
+\begin{figure}
+\includegraphics[width=0.75\textwidth]{fig/q.pdf}
+\caption{$I_3$ on the graph of Proposition~\ref{prop:q} with $v=1$, divided by $w$, for three values of the bridge weight $w$. Monogamy asks for $I_3\le0$. The dashed curve is the first order term $q(q-2)v^4/(M^2N^2)$.}\label{fig:q}
+\end{figure}
+Figure~\ref{fig:q} shows $I_3$ against $q$ on a small graph, the subject of the next statement.
+\begin{prop}\label{prop:q}
+\phantomsection\label{nt:M}Let the graph have two bulk vertices, joined by an edge of weight $w$, the first one joined to the boundary points $a$ and $c$ and the second to $b$ and $d$, all with weight $v$. Put $M=q+2v+v^2$ and $N=q+2v$. Then, for the regions $a$, $b$, $c$, the quantity $I_3$ built from $S_q$ is
+\[
+I_3=q(q-2)\,\frac{v^4}{M^2N^2}\,w+O(w^2).
+\]
+In particular monogamy fails for every $q>2$ when $w$ is small.
+\end{prop}
+\begin{proof}
+\phantomsection\label{nt:ABK}Put $A=(1+v)^4+q-1$, $B=2(1+v)^2+q-2$ and $K=(1+v)^3+v+q-1$. Summing over the colours of the two vertices for integer $q$, and then using that both sides are polynomials in $q$, one finds
+\begin{align*}
+Z_q(\emptyset)&=M^2+wA, & Z_q(ac)&=M^2+wB,\\
+Z_q(ab)=Z_q(ad)&=N^2+wB,\\
+Z_q(a)=Z_q(b)=Z_q(c)=Z_q(d)&=MN+wK.
+\end{align*}
+Since $Z_q(abc)=Z_q(d)$ and $Z_q(bc)=Z_q(ad)$,
+\[
+-I_3=\ln\frac{(MN+wK)^4}{(M^2+wA)(M^2+wB)(N^2+wB)^2}.
+\]
+This vanishes at $w=0$, and its derivative there is $-f/(M^2N^2)$ with $f=(A+B)N^2+2BM^2-4KMN$. Now $A=B+v^2(v+2)^2$, $K=B+v^2(1+v)$ and $M=N+v^2$, and inserting these gives
+\[
+f=v^4\bigl(N^2+2B-4(1+v)N\bigr)=q(q-2)\,v^4.\qedhere
+\]
+\end{proof}
+So the sign of the first order term changes exactly at the Ising model, where it vanishes and Theorem~\ref{thm:main} decides the higher orders. The failure for $q>2$ is consistent with the zero temperature picture: as $v$ and $w$ grow the entropies become minimal cuts, which are monogamous, and the violation is a fluctuation effect.
+
+Figures~\ref{fig:plane} and~\ref{fig:threshold} show the region of violation on this graph beyond first order.
+
+\begin{figure}[htbp]
+\includegraphics[width=0.95\textwidth]{fig/plane.pdf}
+\caption{The sign of $I_3$ on the graph of Figure~\ref{fig:twovertex} in the plane of the two weights.}\label{fig:plane}
+\end{figure}
+
+\begin{figure}[htbp]
+\includegraphics[width=0.75\textwidth]{fig/threshold.pdf}
+\caption{The value of $q$ at which $I_3$ changes sign. It tends to $2$ as the bridge becomes weak.}\label{fig:threshold}
+\end{figure}
+
+On the other side of this threshold there is a matching positive statement for graphs as small as this one.
+
+\begin{thm}\label{thm:two}
+Let $0<q\le2$. Let a graph with non-negative edge weights have at most two vertices that are not boundary points, and let $A$, $B$, $C$ be disjoint sets of boundary points. Then $I_3(A:B:C)\le0$ for the quantity built from $S_q$.
+\end{thm}
+
+With Proposition~\ref{prop:q} this says that for graphs with two bulk vertices the threshold is exactly the Ising model. The proof is by computer, in exact integer arithmetic.
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+If the points of one region are merged into a single point, no $Z_q(F)$ with $F$ a union of regions changes. So we may take four boundary points $a$, $b$, $c$, $d$, the last one standing for the rest of the boundary. An edge between two boundary points multiplies $Z_q(F)$ by one plus its weight if both ends are on the same side of $F$, and by one otherwise. Hence it adds to $S_q$ a cut function of the graph, which cancels in $I_3$. Parallel edges of weights $v$, $v'$ act as one edge of weight $(1+v)(1+v')-1$. \phantomsection\label{nt:two}What is left has two bulk vertices, one joined to each boundary point $x$ with weight $\alpha_x$ and the other with weight $\beta_x$, and an edge of weight $w$ between them; some of these weights may vanish. Put
+\[
+Z_1(F)=q-2+\prod_{x\in F}(1+\alpha_x)+\prod_{x\notin F}(1+\alpha_x),
+\]
+define $Z_2(F)$ in the same way with $\beta$ in place of $\alpha$, and let $Z_{12}(F)$ be the same expression with the factors $(1+\alpha_x)(1+\beta_x)$, which is the case of the two vertices merged. Summing over colours for integer $q$, and using that both sides are polynomials in $q$, gives
+\[
+Z_q(F)=Z_1(F)Z_2(F)+w\,Z_{12}(F).
+\]
+Since $Z_q(F)$ is unchanged when $F$ is replaced by the other boundary points, the claim $I_3\le0$ for $A=\{a\}$, $B=\{b\}$, $C=\{c\}$ says that
+\[
+\Delta=\prod_{x\in\{a,b,c,d\}}Z_q(x)-Z_q(\emptyset)\,Z_q(ab)\,Z_q(ac)\,Z_q(ad)
+\]
+is non-negative. Expand $\Delta$ in powers of the nine weights $w$, $\alpha_x$, $\beta_x$. There are $324789$ monomials, and the coefficient of each is a polynomial in $q$ with integer coefficients and degree at most eight. The program \texttt{rc\_two.py} computes all of them and writes each in the Bernstein basis of the interval $[0,2]$, of degree at most $16$. All the numbers obtained are non-negative. So every coefficient of $\Delta$ is non-negative for $0\le q\le2$, and therefore $\Delta\ge0$.
+\end{proof}
+
+The program also compares the formula for $Z_q(F)$ with the sum over all sets of edges, and the expanded $\Delta$ with the one computed directly at random integer weights. By the series reduction the theorem extends to graphs that become of this form when bulk vertices of degree one are removed and bulk vertices of degree two are replaced by one edge; every tree with four boundary points is one.
+
+With three bulk vertices we found no violation at $q=0.3$, $0.5$, $1$, $1.5$, $1.9$ and $2$. For percolation, $q=1$, the statement for any graph would be the following. For four points $a,b,c,d$ of a graph with independent edges,
+\begin{multline*}
+\prod_{x\in\{a,b,c,d\}}\mathbb P(x\ \text{is joined to none of the other three})\\
+\ge\prod_{\{r,s\},\{t,u\}}\mathbb P(\text{no path joins}\ \{r,s\}\ \text{to}\ \{t,u\}),
+\end{multline*}
+the second product running over the three ways of splitting the four points into two pairs.
+
+This inequality cannot be derived from the inequalities of Harris and of van den Berg and Kesten alone. Those hold for every family of independent random connections, including hyperedges, and there it fails. Let a single hyperedge join all four points with probability one half. Every event above then has probability one half, so the left side is $1/16$ and the right side is $1/8$. A proof has to use that every edge joins two points. Theorem~\ref{thm:main} has a matching restriction: a GHZ state of dimension $D$ shared by four legs, with no tensors at all, has $S=\ln D$ on every set of one, two or three legs, hence $I_3=\ln D>0$.
+
+The hyperedge cannot be turned into a graph. Gladkov and Zimin showed that if bond percolation joins four points either all together or not at all with probability close to one, then one of these two outcomes alone has probability close to one~\cite[Theorem~3.2]{GZ24}. Decision trees which explore the graph, as in Gladkov's forms of the two inequalities~\cite{Gla24}, are a natural thing to try on the display above.
+
+Figure~\ref{fig:percolation} shows the margin in this inequality for random edge probabilities.
+
+\begin{figure}[htbp]
+\includegraphics[width=0.75\textwidth]{fig/percolation.pdf}
+\caption{Percolation on a graph with three bulk vertices: the logarithm of the left side over the right side, divided by the largest $\lvert\ln\mathbb P\rvert$, for $599$ random choices of the probabilities. The smallest value is zero to rounding.}\label{fig:percolation}
+\end{figure}
+
+By Theorem~\ref{thm:two} the inequality is true on trees. For percolation this has a short proof by hand, which also shows where the margin comes from.
+
+\begin{prop}\label{prop:tree}
+For percolation on a tree, with any edge probabilities, the inequality above holds for any four of its points.
+\end{prop}
+\begin{proof}
+Only the paths between the four points matter, and a chain of edges in series acts as one edge with the product of their probabilities. So it is enough to treat one graph: two points joined by an edge of probability $\kappa$, with $a$ and $c$ joined to the first and $b$ and $d$ to the second, by edges of probabilities $\theta_a$, $\theta_c$, $\theta_b$, $\theta_d$. A marked point that sits at one of the two middle points has probability $1$ on its edge, a tree with a single branch point has $\kappa=1$, and the other ways of pairing the points follow by renaming them.
+
+\phantomsection\label{nt:tree}For the pair $a,c$ let $\zeta_1=\theta_a\theta_c$, $\xi_1=(1-\theta_a)(1-\theta_c)$ and $\chi_1=1-\zeta_1-\xi_1$ be the probabilities that both, neither and exactly one of its two edges are open. Define $\zeta_2$, $\xi_2$, $\chi_2$ for the pair $b,d$ in the same way, and put $\gamma=(1-\xi_1)(1-\xi_2)$. The probability that $a$ is joined to none of the others is $1-\zeta_1-\kappa\theta_a(1-\theta_c)(1-\xi_2)$, and the other three points are similar. Multiplying the two factors of one pair gives
+\begin{multline*}
+\mathbb P(a\ \text{is alone})\,\mathbb P(c\ \text{is alone})\\
+=(1-\zeta_1)^2-\kappa(1-\zeta_1)\chi_1(1-\xi_2)+\kappa^2\zeta_1\xi_1(1-\xi_2)^2 ,
+\end{multline*}
+and the same holds for $b,d$ with the two indices exchanged. On the other side, no path joins $\{a,c\}$ to $\{b,d\}$ with probability $1-\kappa\gamma$. For the other two pairings the probability is $(1-\zeta_1)(1-\zeta_2)-\kappa E_j$, $j=1,2$, where
+\begin{align*}
+E_1&=\theta_a\theta_d(1-\theta_b)(1-\theta_c)+\theta_b\theta_c(1-\theta_a)(1-\theta_d),\\
+E_2&=\theta_a\theta_b(1-\theta_c)(1-\theta_d)+\theta_c\theta_d(1-\theta_a)(1-\theta_b),
+\end{align*}
+and these satisfy $E_1+E_2=\chi_1\chi_2$ and $E_1E_2=\zeta_2\xi_2\chi_1^2+\zeta_1\xi_1\chi_2^2-4\zeta_1\xi_1\zeta_2\xi_2$. Inserting these and collecting powers of $\kappa$, the left side minus the right side of the inequality equals $\kappa\,\zeta_1\xi_1\zeta_2\xi_2$ times
+\begin{multline*}
+(1-\zeta_1)(1-\zeta_2)+\kappa\bigl(4+2\chi_1+2\chi_2+\zeta_1\xi_1+\zeta_2\xi_2\bigr)\\
+-\kappa^2\gamma\,(4+\chi_1+\chi_2)+\kappa^3\gamma^2 .
+\end{multline*}
+Since $\kappa\gamma\le1$, the third term is at least $-\kappa(4+\chi_1+\chi_2)$, which the second term outweighs. So the difference is non-negative.
+\end{proof}
+
+The margin on a tree has the factor $\kappa\,\zeta_1\xi_1\zeta_2\xi_2$: it vanishes when the bridge is closed, and for small probabilities it is of fourth order in the edges at the four points.
+
+\phantomsection\label{nt:colour}A stronger form of the inequality for percolation is a statement about counting. Let $v_e$ be the probability that the edge $e$ is open divided by the probability that it is closed. After division by the fourth power of the probability that all edges are closed, both sides are polynomials in the $v_e$. Fix exponents $m_e\in\{0,\dots,4\}$ and take four copies of the graph, each edge $e$ being open in a set of $m_e$ copies chosen uniformly, independently for different edges. Up to a positive factor, the coefficient of $\prod_ev_e^{m_e}$ in the left side minus the right side is the probability that in copy $x$ the point $x$ is joined to none of the other three, for all four points $x$, minus the probability that in copy $k$ no path crosses the $k$th pairing, for $k=1,2,3$. If all these differences are non-negative, the inequality holds for all edge probabilities. When every $m_e$ equals one, the four copies are a random colouring of the edges with four colours.
+
+We found no negative coefficient. The program \texttt{percolation\_search.py} computed all coefficients on $40$ random graphs with three or four bulk vertices and at most nine edges, and $240$ coefficients with exponents equal to one or three on $60$ graphs with three to six bulk vertices and twelve to sixteen edges. It also ran a gradient ascent in the edge probabilities on $155$ graphs with three to six bulk vertices and ten to sixteen edges, which found no violation beyond rounding error.
+
+\FloatBarrier
+\section{Measuring it}\label{sec:exp}
+The purity of a region can be measured on two copies of a state with a swap test, or on one copy by randomised measurements. A tensor network state is usually prepared by post selection on the vectors $T_x$, which succeeds with probability $\Tr\rho$. The measured purity of the normalised state is then $\Tr\rho_X^2/(\Tr\rho)^2$, and the quantity in~\eqref{eq:S} is obtained by averaging it over the random tensors with weights $(\Tr\rho)^2$, that is, with the square of the success probability. The unweighted average of the normalised purities is a different number, to which Theorem~\ref{thm:main} does not apply. For networks of a few qubits, random stabilizer states serve as the tensors.
+
+Figure~\ref{fig:sampling} shows how many random tensors are needed to resolve the sign in the smallest interesting case.
+
+\begin{figure}[htbp]
+\includegraphics[width=0.75\textwidth]{fig/sampling.pdf}
+\caption{Running estimates of $I_3$ for the network of two tensors at $D=2$, six independent runs. Each sample contributes its exact purities with weight $(\Tr\rho)^2$; measurement noise is not included. The blue line is the value given by the Ising sum.}\label{fig:sampling}
+\end{figure}
+
+\FloatBarrier
+\section{Open problems}\label{sec:open}
+\begin{itemize}
+\item Does~\eqref{eq:five} hold? More generally, which holographic inequalities does~\eqref{eq:S} obey for every network? The proof used that the inequality pairs four boundary conditions with four others through an orthogonal matrix. The inequality~\eqref{eq:five} pairs six with six, and we know no rotation of six copies that does the same.
+\item What happens for higher R\'enyi entropies? The spins are then permutations of three or more copies. Lemma~\ref{lem:moments} is a statement about two values per copy, and we know no analogue of it.
+\item Is there a bond dimension, independent of the size of the network, beyond which the average of the entropy of a sample is also monogamous? Theorem~\ref{thm:ising} controls only the average of the purity, and concentration loses a term that grows with the number of tensors.
+\item Does $S_q$ satisfy monogamy for every $q\le2$ on every graph, and in particular is the displayed inequality for percolation true? Theorem~\ref{thm:two} settles two bulk vertices. There every coefficient of $\Delta$ in the edge weights is non-negative. We found no negative coefficient on larger graphs, but we do not know whether this holds on all graphs or what would explain it. The expansion grows too fast to be pushed far by machine: three bulk vertices already mean fifteen weights in place of nine. The four copy rotation uses that a spin has two states; for percolation there are no spins at all, and Section~\ref{sec:q} shows that the inequalities of Harris and of van den Berg and Kesten cannot give it by themselves.
+\item Does Theorem~\ref{thm:noise} hold for noise that is not unital on an internal bond? Then the field on one end can be negative, and Theorem~\ref{thm:ising} needs all fields to have one sign.
+\item Which vertex ensembles that are not $2$-designs still have a monogamous average purity? Without~\eqref{eq:design} the vertex is no longer a single two-valued spin; Section~\ref{sec:fixed} shows that some condition is needed.
+\end{itemize}
+
+\section*{Code and data availability}
+\begingroup\raggedright
+The programs that check the identities of the proof, run the searches and draw the figures are at \url{https://github.com/yspennstate/random-tensor-network-monogamy}. The Math Brain research atlas at \url{https://yspennstate.github.io/math-brain/} is a separate, public page of the research
+program, and the repository at \url{https://github.com/yspennstate/math-brain-public} describes its method.\par\endgroup
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI}\par\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. An agent running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainRepo,MathBrainPaper} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations, figures and text of this paper under the author's direction. Further agents running Claude Sonnet 5.6 read the proofs and suggested corrections, and one of them found the example after Theorem~\ref{thm:noise} which shows that maximal entanglement is needed there, and another extended it to monogamy. The work has not had independent peer review. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{BNOSSW15} N.~Bao, S.~Nezami, H.~Ooguri, B.~Stoica, J.~Sully and M.~Walter, The holographic entropy cone, \emph{JHEP} \textbf{2015}, no.~9, 130.
+\bibitem{DSS21} J.~Ding, J.~Song and R.~Sun, A new correlation inequality for Ising models with external fields, \emph{Probab. Theory Related Fields} \textbf{186} (2023), 477--492, arXiv:2107.09243.
+\bibitem{EM75} R.~S. Ellis and J.~L. Monroe, A simple proof of the GHS and further inequalities, \emph{Comm. Math. Phys.} \textbf{41} (1975), 33--38.
+\bibitem{FKG71} C.~M. Fortuin, P.~W. Kasteleyn and J.~Ginibre, Correlation inequalities on some partially ordered sets, \emph{Comm. Math. Phys.} \textbf{22} (1971), 89--103.
+\bibitem{Gla24} N.~Gladkov, Percolation inequalities and decision trees, 2024, arXiv:2408.08457.
+\bibitem{GZ24} N.~Gladkov and A.~P. Zimin, Bond percolation does not simulate site percolation, 2024, arXiv:2404.08873.
+\bibitem{HHM13}P.~Hayden, M.~Headrick and A.~Maloney, Holographic mutual information is monogamous, \emph{Phys. Rev. D} \textbf{87} (2013), 046003.
+\bibitem{HNQTWY16} P.~Hayden, S.~Nezami, X.-L. Qi, N.~Thomas, M.~Walter and Z.~Yang, Holographic duality from random tensor networks, \emph{JHEP} \textbf{2016}, no.~11, 009.
+\bibitem{Leb74} J.~L. Lebowitz, GHS and other inequalities, \emph{Comm. Math. Phys.} \textbf{35} (1974), 87--92.
+\bibitem{Per75} J.~K. Percus, Correlation inequalities for Ising spin lattices, \emph{Comm. Math. Phys.} \textbf{40} (1975), 283--308.
+\bibitem{RT06} S.~Ryu and T.~Takayanagi, Holographic derivation of entanglement entropy from AdS/CFT, \emph{Phys. Rev. Lett.} \textbf{96} (2006), 181602.
+\bibitem{Syl75} G.~S. Sylvester, Representations and inequalities for Ising model Ursell functions, \emph{Comm. Math. Phys.} \textbf{42} (1975), 209--220.
+\bibitem{Web16} Z.~Webb, The Clifford group forms a unitary 3-design, \emph{Quantum Inf. Comput.} \textbf{16} (2016), 1379--1400.
+\bibitem{Zhu17} H.~Zhu, Multiqubit Clifford groups are unitary 3-designs, \emph{Phys. Rev. A} \textbf{96} (2017), 062336.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\newpage
+\section*{Table of notation}\label{sec:notation}
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\linespread{1.25}\selectfont \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined at\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined at\\
+\midrule
+\endhead
+$\mathcal V$, $\partial$ & tensors and legs of the network & \ref{sec:setting} & \hyperref[nt:graph]{p.~\pageref*{nt:graph}}\\
+$e$, $\varphi_e$, $\lambda_{e,k}$, $p_e$, $D$ & edge, its link state, weights and purity, bond dimension & \ref{sec:setting} & \hyperref[nt:link]{p.~\pageref*{nt:link}}\\
+$x$, $T_x$, $c_x$, $\F_x$ & tensor, its random vector, constant, exchange of two copies & \ref{sec:setting} & \hyperref[nt:T]{p.~\pageref*{nt:T}}\\
+$\Psi$, $\rho$, $\rho_X$, $X$ & state on the legs, its density matrix and marginals, sets of legs & \ref{sec:setting} & \hyperref[nt:Psi]{p.~\pageref*{nt:Psi}}\\
+$S(X)$ & entropy computed from the average purity & \ref{sec:setting} & \hyperref[nt:S]{p.~\pageref*{nt:S}}\\
+$I$, $I_3$ & mutual information and its third order version & \ref{sec:setting} & \hyperref[nt:I]{p.~\pageref*{nt:I}}\\
+$R_i$, $w_{ij}$, $\nu$ & regions and weights of the graph & \ref{sec:setting} & \hyperref[nt:R]{p.~\pageref*{nt:R}}\\
+$g$, $\F_X$ & operators at the vertices and at a set of legs & \ref{sec:ising} & \hyperref[nt:g]{p.~\pageref*{nt:g}}\\
+$g_x$, $\sigma_x$, $s_b$, $J_e$ & operator at a tensor, its spin, spin of a leg, coupling & \ref{sec:ising} & \hyperref[nt:J]{p.~\pageref*{nt:J}}\\
+$Z(s)$, $J_{ij}$, $h_{ir}$, $s_r$ & partition functions, couplings, boundary signs & \ref{sec:proof} & \hyperref[nt:Z]{p.~\pageref*{nt:Z}}\\
+$E$, $\sigma^1$, $\sigma_i$, $u_i$, $U$ & matrix of the rotation, copies, rotated spins and their values & \ref{sec:proof} & \hyperref[nt:E]{p.~\pageref*{nt:E}}\\
+$\mu(m)$, $m_1$ & moment of the set of sixteen points, exponents & \ref{sec:proof} & \hyperref[nt:mu]{p.~\pageref*{nt:mu}}\\
+$\mathcal M_e$, $\mathcal N_b$, $D_e$ & noise on a bond and on a leg, bond dimension & \ref{sec:noise} & \hyperref[nt:noise]{p.~\pageref*{nt:noise}}\\
+$\tau$, $\omega(g,g')$, $P_2$, $c$, $h$, $h'$, $J$ & state of a noisy bond, its marginal, edge weight, purity, constant, fields, coupling & \ref{sec:noise} & \hyperref[nt:tau]{p.~\pageref*{nt:tau}}\\
+$q$, $v_e$, $Z_q(F)$, $F$, $\eta$, $k(\eta)$, $S_q$ & cluster weight, edge weight, partition sum, set of boundary points, edge set, number of inner clusters, entropy & \ref{sec:q} & \hyperref[nt:q]{p.~\pageref*{nt:q}}\\
+$a$, $b$, $c$, $d$, $v$, $w$, $M$, $N$ & boundary points and weights of the two vertex graph, two polynomials & \ref{sec:q} & \hyperref[nt:M]{p.~\pageref*{nt:M}}\\
+$A$, $B$, $K$, $f$ & polynomials in $v$ and $q$ in the proof & \ref{sec:q} & \hyperref[nt:ABK]{p.~\pageref*{nt:ABK}}\\
+$\alpha_x$, $\beta_x$, $Z_1$, $Z_2$, $Z_{12}$, $\Delta$ & weights, partition sums and margin for two bulk vertices & \ref{sec:q} & \hyperref[nt:two]{p.~\pageref*{nt:two}}\\
+$\theta_a$, $\kappa$, $\zeta_1$, $\xi_1$, $\chi_1$, $\gamma$ & edge probabilities on a tree and their combinations & \ref{sec:q} & \hyperref[nt:tree]{p.~\pageref*{nt:tree}}\\
+$m_e$ & number of the four copies in which the edge $e$ is open & \ref{sec:q} & \hyperref[nt:colour]{p.~\pageref*{nt:colour}}\\
+$\psi$, $P$, $A$ & random input vector, code projector, set of output qubits & \ref{sec:limits} & \hyperref[nt:P]{p.~\pageref*{nt:P}}\\
+\bottomrule
+\end{longtable}
+\endgroup
+\end{document}
